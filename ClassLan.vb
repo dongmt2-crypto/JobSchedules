@@ -68,7 +68,11 @@ Public Class ClassLan
 
     Private Sub MyMenuLan(ByVal mi As MenuItem)
         If mi.Tag <> "" Then
-            mi.Text = oLan(mi.Tag)
+            Try
+                mi.Text = oLan(mi.Tag)
+            Catch ex As Exception
+                ' Keep the designer text when message.xml does not define the tag.
+            End Try
             For Each mi2 As MenuItem In mi.MenuItems
                 MyMenuLan(mi2)
             Next

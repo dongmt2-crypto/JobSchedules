@@ -1,0 +1,10 @@
+{
+    "version":  "2.0.0",
+    "url":  "https://github.com/dongmt2-crypto/JobSchedules/releases/download/v2.0.0/JobSchedules-Setup-2.0.0.exe",
+    "sha256":  "5995c27b05c785b21477d6e93008fc9dfb034a0966e0f822d6c1ff15e30b02b8",
+    "size":  2090897,
+    "notes":  "Bản 2.0.0: thay menu \u0027Version for Phuong Thuy\u0027 bằng menu Update - kiểm tra phiên bản mới trên máy chủ, hỏi người dùng đồng ý, tải về, kiểm tra SHA-256 và tự cập nhật. Hỗ trợ cả bản cài (installer) và bản portable (tự cập nhật tại thư mục hiện tại và mở đúng bản mới).",
+    "portableUrl":  "https://github.com/dongmt2-crypto/JobSchedules/releases/download/v2.0.0/JobSchedules-2.0.0-portable.zip",
+    "portableSha256":  "325d54b07a5205187edc3ed0114b9c97e0159945e508f1b19ad9f3f9ee89a74b",
+    "portableSize":  77923
+}

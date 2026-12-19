@@ -99,11 +99,17 @@
     <Reference Include="System">
       <Name>System</Name>
     </Reference>
+    <Reference Include="System.Configuration">
+      <Name>System.Configuration</Name>
+    </Reference>
     <Reference Include="System.Data">
       <Name>System.Data</Name>
     </Reference>
     <Reference Include="System.Drawing">
       <Name>System.Drawing</Name>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization">
+      <Name>System.Runtime.Serialization</Name>
     </Reference>
     <Reference Include="System.ServiceProcess">
       <Name>System.ServiceProcess</Name>
@@ -151,6 +157,15 @@
     </Compile>
     <Compile Include="frmScheduleUpdate.vb">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUpdateProgress.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdateManager.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UpdateService.vb">
+      <SubType>Code</SubType>
     </Compile>
     <EmbeddedResource Include="ctrlRecurringDaily.resx">
       <DependentUpon>ctrlRecurringDaily.vb</DependentUpon>

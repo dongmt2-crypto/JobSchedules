@@ -55,7 +55,7 @@ Public Class frmMain
     Friend WithEvents gridJob As System.Windows.Forms.DataGridView
     Friend WithEvents mitAbout As System.Windows.Forms.MenuItem
     Friend WithEvents mitDongMT As System.Windows.Forms.MenuItem
-    Friend WithEvents MenuItem1 As System.Windows.Forms.MenuItem
+    Friend WithEvents mitUpdate As System.Windows.Forms.MenuItem
     Friend WithEvents mitMenu As System.Windows.Forms.MenuItem
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container
@@ -79,7 +79,7 @@ Public Class frmMain
         Me.mitAbout = New System.Windows.Forms.MenuItem
         Me.mitDongMT = New System.Windows.Forms.MenuItem
         Me.gridJob = New System.Windows.Forms.DataGridView
-        Me.MenuItem1 = New System.Windows.Forms.MenuItem
+        Me.mitUpdate = New System.Windows.Forms.MenuItem
         CType(Me.gridJob, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -181,7 +181,7 @@ Public Class frmMain
         'mitAbout
         '
         Me.mitAbout.Index = 1
-        Me.mitAbout.MenuItems.AddRange(New System.Windows.Forms.MenuItem() {Me.mitDongMT, Me.MenuItem1})
+        Me.mitAbout.MenuItems.AddRange(New System.Windows.Forms.MenuItem() {Me.mitDongMT, Me.mitUpdate})
         Me.mitAbout.Tag = "mitAbout"
         Me.mitAbout.Text = "mitAbout"
         '
@@ -202,10 +202,11 @@ Public Class frmMain
         Me.gridJob.Size = New System.Drawing.Size(752, 364)
         Me.gridJob.TabIndex = 11
         '
-        'MenuItem1
+        'mitUpdate
         '
-        Me.MenuItem1.Index = 1
-        Me.MenuItem1.Text = "Version for Phuong Thuy"
+        Me.mitUpdate.Index = 1
+        Me.mitUpdate.Tag = "mitUpdate"
+        Me.mitUpdate.Text = "Update"
         '
         'frmMain
         '
@@ -419,5 +420,9 @@ Public Class frmMain
 
     Private Sub mitDongMT_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles mitDongMT.Click
         MessageBox.Show("You could Google me", "Hi there")
+    End Sub
+
+    Private Sub mitUpdate_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles mitUpdate.Click
+        UpdateManager.Run(Me)
     End Sub
 End Class
