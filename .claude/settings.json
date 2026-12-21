@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth *)",
+      "Bash(git -C MyJobSchedules log --oneline -3)",
+      "Bash(git -C MyJobSchedules status --porcelain)",
+      "Bash(git -C MyJobSchedulesEngine log --oneline -3)",
+      "Bash(git -C MyJobSchedulesEngine status --porcelain)",
+      "Bash(git -C MyJobSchedulesEngine branch -a)",
+      "Bash(git commit *)"
+    ]
+  }
+}
