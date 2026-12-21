@@ -1,6 +1,6 @@
 # Job Schedules Interface
 
-**Job Schedules Interface** là ứng dụng Windows viết bằng VB.NET / WinForms (.NET Framework 4.0) để quản lý danh sách công việc chạy theo lịch (một lần hoặc lặp lại hằng ngày / hằng tuần / hằng tháng) và điều khiển tiến trình `JobsEngine.exe` chạy nền.
+**Job Schedules Interface** là ứng dụng Windows viết bằng VB.NET / WinForms (.NET Framework 4.0) để quản lý danh sách công việc chạy theo lịch (một lần hoặc lặp lại hằng ngày / hằng tuần / hằng tháng) và điều khiển tiến trình `MyJobSchedulesEngine.exe` chạy nền.
 
 - **Phiên bản hiện tại:** 2.0.0
 - **Nền tảng:** Windows 7 SP1 trở lên (Windows 10/11 được khuyến nghị), .NET Framework 4.0 trở lên
@@ -13,7 +13,7 @@
 - Xem, thêm, sửa, xóa công việc trong lưới.
 - Lịch chạy một lần hoặc lặp lại (hằng ngày, hằng tuần, hằng tháng).
 - Lưu / đọc danh sách công việc tại `database\data.xml`.
-- Khởi động / dừng `JobsEngine.exe` và đăng ký chạy cùng Windows qua khóa `HKCU\...\Run\EngineURL`.
+- Khởi động / dừng `MyJobSchedulesEngine.exe` và đăng ký chạy cùng Windows qua khóa `HKCU\...\Run\EngineURL`.
 - Giao diện tiếng Việt qua `database\message.xml`.
 - **About → Update:** kiểm tra phiên bản mới trên máy chủ, hỏi người dùng đồng ý, tải về, kiểm tra SHA-256 và tự cập nhật.
 
@@ -30,13 +30,13 @@ Bộ cài:
 - Cài theo người dùng vào `%LOCALAPPDATA%\Programs\Job Schedules`, **không cần quyền quản trị**.
 - Tạo shortcut trong Start Menu và Desktop (bật sẵn; có thể bỏ chọn hoặc dùng `/NOICONS`) cùng mục gỡ cài đặt trong **Apps & features**.
 - Khi nâng cấp, giữ nguyên `database\data.xml` (danh sách công việc) hiện có.
-- Có sẵn `JobsEngine.exe`, `database\message.xml`, `database\data.xml` mặc định và thư mục `Images\`.
+- Có sẵn `MyJobSchedulesEngine.exe`, `database\message.xml`, `database\data.xml` mặc định và thư mục `Images\`.
 
 ### 2. Bản portable
 
 1. Tải `JobSchedules-<version>-portable.zip` từ trang Releases.
 2. Giải nén vào một thư mục mà tài khoản của bạn có quyền ghi (không đặt trong `Program Files`).
-3. Chạy `JobSchedulesInterface.exe`.
+3. Chạy `MyJobSchedules.exe`.
 
 Bản portable không có `unins000.exe` cạnh file `.exe`; ứng dụng dùng đặc điểm này để nhận biết và cập nhật theo cách riêng.
 
@@ -56,17 +56,17 @@ Menu **About → Update** (trước đây là "Version for Phuong Thuy") thực 
 5. Tải gói phù hợp, hiển thị tiến trình và cho phép **Hủy** giữa chừng.
 6. Kiểm tra mã SHA-256 của tệp tải về trước khi sử dụng.
 7. Cập nhật và mở lại đúng bản mới:
-   - **Bản cài (installer)** — thư mục có `unins000.exe`: tải `JobSchedules-Setup-<version>.exe`, chạy bộ cài ở chế độ im lặng (`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS`), xóa tệp cài tạm và mở bản vừa cài (lấy từ khóa Uninstall trong registry, dự phòng `%LOCALAPPDATA%\Programs\Job Schedules\JobSchedulesInterface.exe`).
+   - **Bản cài (installer)** — thư mục có `unins000.exe`: tải `JobSchedules-Setup-<version>.exe`, chạy bộ cài ở chế độ im lặng (`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS`), xóa tệp cài tạm và mở bản vừa cài (lấy từ khóa Uninstall trong registry, dự phòng `%LOCALAPPDATA%\Programs\Job Schedules\MyJobSchedules.exe`).
    - **Bản portable** — thư mục không có `unins000.exe`: tải `JobSchedules-<version>-portable.zip`, giải nén và ghi đè lên thư mục ứng dụng hiện tại, **giữ nguyên `database\data.xml`** và các tệp log, rồi mở lại đúng file portable đó (nay đã là bản mới).
    - Nếu manifest không có gói portable hoặc thư mục portable không ghi được: chuyển sang dùng bộ cài và mở bản đã cài (không mở lại file portable cũ).
-   - Nếu `JobsEngine.exe` đang chạy, trình cập nhật tạm dừng và khởi động lại engine sau khi cập nhật xong.
+   - Nếu `MyJobSchedulesEngine.exe` đang chạy, trình cập nhật tạm dừng và khởi động lại engine sau khi cập nhật xong.
 
 ### Địa chỉ manifest
 
 Thứ tự ưu tiên để lấy URL của `update.json`:
 
 1. Biến môi trường `JOBSCHEDULES_UPDATE_URL`.
-2. Khóa `UpdateUrl` trong `<appSettings>` của `JobSchedulesInterface.exe.config`.
+2. Khóa `UpdateUrl` trong `<appSettings>` của `MyJobSchedules.exe.config`.
 3. URL mặc định trong `UpdateService.vb`:
    `https://raw.githubusercontent.com/dongmt2-crypto/JobSchedules/main/update.json`
 
@@ -95,16 +95,16 @@ Chi tiết build và phát hành xem tại [`installer/README.md`](installer/REA
 
 ## Tệp dữ liệu
 
-Các tệp sau nằm **cạnh file `JobSchedulesInterface.exe`**:
+Các tệp sau nằm **cạnh file `MyJobSchedules.exe`**:
 
 | Tệp / thư mục | Vai trò |
 | --- | --- |
 | `database\data.xml` | Danh sách công việc (dữ liệu người dùng, được giữ nguyên khi cập nhật). |
 | `database\message.xml` | Chuỗi giao diện tiếng Việt; được cập nhật cùng bản mới. |
 | `Images\*.bmp` | Biểu tượng thanh công cụ. |
-| `JobsEngine.exe` | Tiến trình chạy nền thực thi công việc. |
+| `MyJobSchedulesEngine.exe` | Tiến trình chạy nền thực thi công việc. |
 | `Errors_log.txt`, `update-error.log` | Log lỗi (nếu có). |
-| `JobSchedulesInterface.exe.config` | Cấu hình .NET và `UpdateUrl`. |
+| `MyJobSchedules.exe.config` | Cấu hình .NET và `UpdateUrl`. |
 
 - Khi nâng cấp bằng bộ cài hoặc bản portable, `database\data.xml` **không bị ghi đè**.
 - Nếu helper cập nhật portable không ghi đè được tệp nào, chi tiết được ghi tại `update-error.log` trong thư mục ứng dụng.
@@ -114,7 +114,7 @@ Các tệp sau nằm **cạnh file `JobSchedulesInterface.exe`**:
 
 ```powershell
 # Build Debug/Release bằng MSBuild của .NET Framework 4.x
-C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe JobSchedulesInterface.sln /p:Configuration=Release
+C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe MyJobSchedules.sln /p:Configuration=Release
 
 # Tạo portable ZIP + bộ cài + update.json + SHA256SUMS.txt
 powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1
@@ -148,7 +148,7 @@ Script sẽ commit `update.json` lên nhánh `main`, tạo GitHub Release `v<ver
 ├─ UpdateService.vb            # Đọc manifest, tải, kiểm tra SHA-256, helper cập nhật
 ├─ UpdateManager.vb            # Luồng giao diện kiểm tra → hỏi → tải → cập nhật
 ├─ frmUpdateProgress.vb        # Hộp thoại tiến trình có nút Hủy
-├─ Resources\                  # database\, Images\, JobsEngine.exe để đóng gói
+├─ Resources\                  # database\, Images\, MyJobSchedulesEngine.exe để đóng gói
 ├─ installer\                  # Script build, Inno Setup, publish release
 ├─ update.json                 # Manifest cập nhật đang phát hành (nhánh main)
 └─ artifacts\                  # Kết quả build (không commit)

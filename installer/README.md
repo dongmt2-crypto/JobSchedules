@@ -33,7 +33,7 @@ Kết quả nằm trong `artifacts\dist\`:
 | Tệp | Mô tả |
 | --- | --- |
 | `JobSchedules-Setup-<version>.exe` | Bộ cài Inno Setup (English / Tiếng Việt), cài vào `%LOCALAPPDATA%\Programs\Job Schedules`, không cần quyền admin. |
-| `JobSchedules-<version>-portable.zip` | Bản portable, giải nén và chạy `JobSchedulesInterface.exe`. |
+| `JobSchedules-<version>-portable.zip` | Bản portable, giải nén và chạy `MyJobSchedules.exe`. |
 | `update.json` | Manifest cho chức năng **About → Update** (version, URL, SHA-256, notes, gói portable). |
 | `SHA256SUMS.txt` | Mã SHA-256 của các gói trên. |
 

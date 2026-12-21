@@ -56,7 +56,7 @@ End Class
 ''' portable ZIP when the manifest provides one, keeping database\data.xml. Otherwise it
 ''' falls back to the installer and starts the newly installed copy.
 ''' The default manifest location can be overridden with the UpdateUrl appSetting in
-''' JobSchedulesInterface.exe.config or the JOBSCHEDULES_UPDATE_URL environment variable.
+''' MyJobSchedules.exe.config or the JOBSCHEDULES_UPDATE_URL environment variable.
 ''' </remarks>
 Public Module UpdateService
     Public Const DefaultManifestUrl As String = _
@@ -64,7 +64,7 @@ Public Module UpdateService
 
     ' Must match AppId in installer\JobSchedules.iss (without the leading brace).
     Private Const UninstallKeyId As String = "{4A0C6F52-9B7E-4D3A-8F61-7C2E5D9A1B34}_is1"
-    Private Const ExeName As String = "JobSchedulesInterface.exe"
+    Private Const ExeName As String = "MyJobSchedules.exe"
     Private Const UpdateFolderName As String = "JobSchedulesUpdate"
 
     Public Function GetManifestUrl() As String
@@ -453,7 +453,7 @@ Public Module UpdateService
             "$ErrorActionPreference = 'SilentlyContinue'; " & _
             "$log = '" & EscapePowerShell(logPath) & "'; " & _
             "$installer = '" & EscapePowerShell(installerPath) & "'; " & _
-            "$engineRunningBefore = @(Get-Process -Name 'JobsEngine' -ErrorAction SilentlyContinue).Count -gt 0; " & _
+            "$engineRunningBefore = @(Get-Process -Name 'MyJobSchedulesEngine' -ErrorAction SilentlyContinue).Count -gt 0; " & _
             "Start-Sleep -Milliseconds 1000; " & _
             "$p = Start-Process -FilePath $installer -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CLOSEAPPLICATIONS','/FORCECLOSEAPPLICATIONS' -Wait -PassThru; " & _
             "if ($p -and $p.ExitCode -eq 0) { " & _
@@ -470,8 +470,8 @@ Public Module UpdateService
             "if ($target -and (Test-Path -LiteralPath $target)) { " & _
             "Start-Process -FilePath $target; " & _
             "$dir = Split-Path -Parent $target; " & _
-            "if ($engineRunningBefore -and @(Get-Process -Name 'JobsEngine' -ErrorAction SilentlyContinue).Count -eq 0) { " & _
-            "$engine = Join-Path $dir 'JobsEngine.exe'; if (Test-Path -LiteralPath $engine) { Start-Process -FilePath $engine } } " & _
+            "if ($engineRunningBefore -and @(Get-Process -Name 'MyJobSchedulesEngine' -ErrorAction SilentlyContinue).Count -eq 0) { " & _
+            "$engine = Join-Path $dir 'MyJobSchedulesEngine.exe'; if (Test-Path -LiteralPath $engine) { Start-Process -FilePath $engine } } " & _
             "} else { " & _
             "Add-Content -LiteralPath $log -Value ('Khong tim thay file sau khi cai dat: ' + $target) " & _
             "} " & _
@@ -504,7 +504,7 @@ Public Module UpdateService
             "$dir = Split-Path -Parent $app; " & _
             "$dirPrefix = $dir.TrimEnd([char]'\') + '\'; " & _
             "$engineWasRunning = $false; " & _
-            "foreach ($e in @(Get-Process -Name 'JobsEngine' -ErrorAction SilentlyContinue)) { " & _
+            "foreach ($e in @(Get-Process -Name 'MyJobSchedulesEngine' -ErrorAction SilentlyContinue)) { " & _
             "try { $ep = $e.Path; if ($ep -and $ep.StartsWith($dirPrefix, [System.StringComparison]::OrdinalIgnoreCase)) { $engineWasRunning = $true; $e.Kill(); [void]$e.WaitForExit(3000) } } catch {} }; " & _
             "$stage = Join-Path (Split-Path -Parent $log) ('stage-' + [guid]::NewGuid().ToString('N')); " & _
             "try { " & _
@@ -532,7 +532,7 @@ Public Module UpdateService
             "$ok = $false; Add-Content -LiteralPath (Join-Path $dir 'update-error.log') -Value ('Cap nhat portable that bai: ' + $_.Exception.Message + ' (' + $zip + ')') " & _
             "} finally { " & _
             "Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue; " & _
-            "if ($engineWasRunning) { $engine = Join-Path $dir 'JobsEngine.exe'; if (Test-Path -LiteralPath $engine) { Start-Process -FilePath $engine } }; " & _
+            "if ($engineWasRunning) { $engine = Join-Path $dir 'MyJobSchedulesEngine.exe'; if (Test-Path -LiteralPath $engine) { Start-Process -FilePath $engine } }; " & _
             "Start-Process -FilePath $app " & _
             "} " & _
             "} catch { " & _

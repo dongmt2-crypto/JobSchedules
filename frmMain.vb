@@ -236,7 +236,7 @@ Public Class frmMain
         LoadProcessItems()
         LoadData()
         key = Registry.CurrentUser.OpenSubKey("software\microsoft\windows\currentversion\run", True)
-        key.SetValue("EngineURL", Application.StartupPath + "\JobsEngine.exe")
+        key.SetValue("EngineURL", Application.StartupPath + "\MyJobSchedulesEngine.exe")
 
     End Sub
 
@@ -352,11 +352,11 @@ Public Class frmMain
 
     Private Sub StartService()
         Dim proc() As Process
-        proc = Process.GetProcessesByName("JobsEngine")
+        proc = Process.GetProcessesByName("MyJobSchedulesEngine")
         For Each pr As Process In proc
             pr.Kill()
         Next
-        key.SetValue("EngineURL", Application.StartupPath + "\JobsEngine.exe")
+        key.SetValue("EngineURL", Application.StartupPath + "\MyJobSchedulesEngine.exe")
 
         Dim path As String = ""
         Try
@@ -373,7 +373,7 @@ Public Class frmMain
 
     Private Sub StopService()
         Dim proc() As Process
-        proc = Process.GetProcessesByName("JobsEngine")
+        proc = Process.GetProcessesByName("MyJobSchedulesEngine")
         For Each pr As Process In proc
             pr.Kill()
         Next

@@ -11,7 +11,7 @@
 ; installed copy (HKCU/HKLM Uninstall key) after a silent upgrade.
 
 #define MyAppName "Job Schedules"
-#define MyAppExeName "JobSchedulesInterface.exe"
+#define MyAppExeName "MyJobSchedules.exe"
 
 #ifndef MyAppVersion
   #define MyAppVersion "2.0.0"
@@ -69,7 +69,7 @@ Name: "vietnamese"; MessagesFile: "Languages\Vietnamese.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-; Application binaries plus database\message.xml, database\data.xml, Images\ and JobsEngine.exe.
+; Application binaries plus database\message.xml, database\data.xml, Images\ and MyJobSchedulesEngine.exe.
 ; database\data.xml is user data: it is installed only when missing so upgrades never
 ; overwrite the existing job list.
 Source: "{#MySourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "database\data.xml,Errors_log.txt,update-error.log,*.pdb,*.vshost.*"

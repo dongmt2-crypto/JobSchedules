@@ -5,9 +5,9 @@
 .DESCRIPTION
     Steps:
       1. Reads the version from AssemblyInfo.vb (AssemblyInformationalVersion).
-      2. Builds JobSchedulesInterface.sln in Release mode with MSBuild.
+      2. Builds MyJobSchedules.sln in Release mode with MSBuild.
       3. Assembles artifacts\publish with the app, Resources\ (database, Images,
-         JobsEngine.exe) and the generated .exe.config.
+         MyJobSchedulesEngine.exe) and the generated .exe.config.
       4. Creates a portable ZIP in artifacts\dist.
       5. Compiles installer\JobSchedules.iss with Inno Setup into artifacts\dist.
       6. Writes update.json and SHA256SUMS.txt for the produced packages.
@@ -56,7 +56,7 @@ $ErrorActionPreference = 'Stop'
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repoRoot = Split-Path -Parent $scriptDir
-$solutionFile = Join-Path $repoRoot 'JobSchedulesInterface.sln'
+$solutionFile = Join-Path $repoRoot 'MyJobSchedules.sln'
 $assemblyInfoFile = Join-Path $repoRoot 'AssemblyInfo.vb'
 $resourcesDir = Join-Path $repoRoot 'Resources'
 $issFile = Join-Path $scriptDir 'JobSchedules.iss'
@@ -130,7 +130,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "MSBuild failed with exit code $LASTEXITCODE"
 }
 
-$builtExe = Join-Path $buildDir 'JobSchedulesInterface.exe'
+$builtExe = Join-Path $buildDir 'MyJobSchedules.exe'
 if (-not (Test-Path -LiteralPath $builtExe)) {
     throw "Build output not found: $builtExe"
 }
@@ -138,18 +138,18 @@ if (-not (Test-Path -LiteralPath $builtExe)) {
 # --- Assemble publish folder ----------------------------------------------
 Write-Host "`n[2/5] Assembling publish folder..." -ForegroundColor Cyan
 Copy-Item -LiteralPath $builtExe -Destination $publishDir -Force
-$builtConfig = Join-Path $buildDir 'JobSchedulesInterface.exe.config'
+$builtConfig = Join-Path $buildDir 'MyJobSchedules.exe.config'
 if (Test-Path -LiteralPath $builtConfig) {
     Copy-Item -LiteralPath $builtConfig -Destination $publishDir -Force
 } else {
-    Copy-Item -LiteralPath (Join-Path $repoRoot 'app.config') -Destination (Join-Path $publishDir 'JobSchedulesInterface.exe.config') -Force
+    Copy-Item -LiteralPath (Join-Path $repoRoot 'app.config') -Destination (Join-Path $publishDir 'MyJobSchedules.exe.config') -Force
 }
 Copy-Item -Path (Join-Path $resourcesDir '*') -Destination $publishDir -Recurse -Force
 
 $requiredFiles = @(
-    'JobSchedulesInterface.exe',
-    'JobSchedulesInterface.exe.config',
-    'JobsEngine.exe',
+    'MyJobSchedules.exe',
+    'MyJobSchedules.exe.config',
+    'MyJobSchedulesEngine.exe',
     'database\message.xml',
     'database\data.xml',
     'Images\new.bmp'
@@ -164,7 +164,7 @@ if ($missing.Count -gt 0) {
     throw "Publish output is incomplete; missing: $($missing -join ', ')"
 }
 
-$fileVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $publishDir 'JobSchedulesInterface.exe'))
+$fileVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $publishDir 'MyJobSchedules.exe'))
 Write-Host ("  Product version: {0}" -f $fileVersion.ProductVersion)
 if ($fileVersion.ProductVersion -and ($fileVersion.ProductVersion -notmatch [regex]::Escape($Version))) {
     Write-Host ("  Warning: file ProductVersion '{0}' does not match AssemblyInformationalVersion '{1}'." -f $fileVersion.ProductVersion, $Version) -ForegroundColor Yellow

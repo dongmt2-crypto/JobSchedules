@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 11.00
 # Visual Studio 2010
-Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "JobSchedulesInterface", "JobSchedulesInterface.vbproj", "{32F462F9-FF8F-491A-A502-8E4995A855E6}"
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "MyJobSchedules", "MyJobSchedules.vbproj", "{32F462F9-FF8F-491A-A502-8E4995A855E6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
