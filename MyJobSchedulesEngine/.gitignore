@@ -1,0 +1,9 @@
+bin/Debug/
+bin/Release/
+JobsEngine/bin/Debug/
+JobsEngine/bin/Release/
+obj/
+*.suo
+*.user
+Thumbs.db
+.claude/
