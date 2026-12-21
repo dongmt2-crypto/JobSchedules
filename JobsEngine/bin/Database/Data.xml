@@ -1,0 +1,133 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <Table1>
+    <Job_ID>Job20080827170539</Job_ID>
+    <Job_Name>Một lần</Job_Name>
+    <Job_Note>mot lan</Job_Note>
+    <Job_Enabled>1</Job_Enabled>
+    <Job_From_Date>30/10/2012</Job_From_Date>
+    <Job_To_Date>30/10/2012</Job_To_Date>
+    <Job_Is_EndDate>1</Job_Is_EndDate>
+    <Job_Type>1</Job_Type>
+    <Job_Type_Name>Một lần </Job_Type_Name>
+    <Job_One_Date>30/10/2012</Job_One_Date>
+    <Job_One_Time>14:00</Job_One_Time>
+    <Execution_Path>C:\Users\dnguyen71\Desktop\JobSchedules\Test_Message.exe</Execution_Path>
+    <Execution_Parameter>Good morning</Execution_Parameter>
+    <DF_IsOnce>1</DF_IsOnce>
+    <Job_Check>1</Job_Check>
+    <DF_Once_Time>00:00</DF_Once_Time>
+    <DF_Every_Minutes>0</DF_Every_Minutes>
+    <DF_Start_Time>00:00</DF_Start_Time>
+    <DF_End_Time>00:00</DF_End_Time>
+    <Daily_Frequency>0</Daily_Frequency>
+    <Weekly_Frequency>0</Weekly_Frequency>
+    <Weekly_Days>0000000</Weekly_Days>
+    <Monthly_Day>0</Monthly_Day>
+    <Monthly_Frequency>0</Monthly_Frequency>
+  </Table1>
+  <Table1>
+    <Job_ID>Job20080827170612</Job_ID>
+    <Job_Name>Hàng ngày</Job_Name>
+    <Job_Note />
+    <Job_Enabled>1</Job_Enabled>
+    <Job_From_Date>27/08/2008</Job_From_Date>
+    <Job_To_Date>00/00/0000</Job_To_Date>
+    <Job_Is_EndDate>0</Job_Is_EndDate>
+    <Job_Type>2</Job_Type>
+    <Job_Type_Name>Hàng ngày</Job_Type_Name>
+    <Job_One_Date>27/08/2008</Job_One_Date>
+    <Job_One_Time>17:05</Job_One_Time>
+    <Execution_Path>C:\Users\dnguyen71\Desktop\JobSchedules\Test_Message.exe</Execution_Path>
+    <Execution_Parameter>Take your eyes out of computer :)</Execution_Parameter>
+    <DF_IsOnce>0</DF_IsOnce>
+    <Job_Check>1</Job_Check>
+    <DF_Once_Time>17:05</DF_Once_Time>
+    <DF_Every_Minutes>10</DF_Every_Minutes>
+    <DF_Start_Time>00:00</DF_Start_Time>
+    <DF_End_Time>23:59</DF_End_Time>
+    <Daily_Frequency>1</Daily_Frequency>
+    <Weekly_Frequency>0</Weekly_Frequency>
+    <Weekly_Days>0000000</Weekly_Days>
+    <Monthly_Day>0</Monthly_Day>
+    <Monthly_Frequency>0</Monthly_Frequency>
+  </Table1>
+  <Table1>
+    <Job_ID>Job20080828110432</Job_ID>
+    <Job_Name>Hàng tuần</Job_Name>
+    <Job_Note>ssss</Job_Note>
+    <Job_Enabled>1</Job_Enabled>
+    <Job_From_Date>28/08/2008</Job_From_Date>
+    <Job_To_Date>00/00/0000</Job_To_Date>
+    <Job_Is_EndDate>0</Job_Is_EndDate>
+    <Job_Type>3</Job_Type>
+    <Job_Type_Name>Hàng tuần</Job_Type_Name>
+    <Job_One_Date>28/08/2008</Job_One_Date>
+    <Job_One_Time>11:03</Job_One_Time>
+    <Execution_Path>C:\Users\dnguyen71\Desktop\JobSchedules\Test_Message.exe</Execution_Path>
+    <Execution_Parameter>It's seem the time to go home</Execution_Parameter>
+    <DF_IsOnce>1</DF_IsOnce>
+    <Job_Check>1</Job_Check>
+    <DF_Once_Time>18:00</DF_Once_Time>
+    <DF_Every_Minutes>1</DF_Every_Minutes>
+    <DF_Start_Time>00:00</DF_Start_Time>
+    <DF_End_Time>29:59</DF_End_Time>
+    <Daily_Frequency>0</Daily_Frequency>
+    <Weekly_Frequency>1</Weekly_Frequency>
+    <Weekly_Days>1111100</Weekly_Days>
+    <Monthly_Day>0</Monthly_Day>
+    <Monthly_Frequency>0</Monthly_Frequency>
+  </Table1>
+  <Table1>
+    <Job_ID>Job20080828112413</Job_ID>
+    <Job_Name>Hàng tháng</Job_Name>
+    <Job_Note />
+    <Job_Enabled>1</Job_Enabled>
+    <Job_From_Date>28/08/2008</Job_From_Date>
+    <Job_To_Date>00/00/0000</Job_To_Date>
+    <Job_Is_EndDate>0</Job_Is_EndDate>
+    <Job_Type>4</Job_Type>
+    <Job_Type_Name>Hàng tháng</Job_Type_Name>
+    <Job_One_Date>28/08/2008</Job_One_Date>
+    <Job_One_Time>11:23</Job_One_Time>
+    <Execution_Path>D:\soft\JobSchedules\1.JobSchedules Demo\Test_Monthly_job.exe</Execution_Path>
+    <Execution_Parameter>Hi you in new month :)</Execution_Parameter>
+    <DF_IsOnce>1</DF_IsOnce>
+    <Job_Check>1</Job_Check>
+    <DF_Once_Time>09:00</DF_Once_Time>
+    <DF_Every_Minutes>1</DF_Every_Minutes>
+    <DF_Start_Time>00:00</DF_Start_Time>
+    <DF_End_Time>29:59</DF_End_Time>
+    <Daily_Frequency>0</Daily_Frequency>
+    <Weekly_Frequency>0</Weekly_Frequency>
+    <Weekly_Days>0000000</Weekly_Days>
+    <Monthly_Day>1</Monthly_Day>
+    <Monthly_Frequency>1</Monthly_Frequency>
+  </Table1>
+  <Table1>
+    <Job_ID>Job20121030135858</Job_ID>
+    <Job_Name>Learning English</Job_Name>
+    <Job_Note>Learning English</Job_Note>
+    <Job_Enabled>1</Job_Enabled>
+    <Job_From_Date>30/10/2012</Job_From_Date>
+    <Job_To_Date>00/00/0000</Job_To_Date>
+    <Job_Is_EndDate>0</Job_Is_EndDate>
+    <Job_Type>3</Job_Type>
+    <Job_Type_Name>Hàng tuần</Job_Type_Name>
+    <Job_One_Date>30/10/2012</Job_One_Date>
+    <Job_One_Time>13:57</Job_One_Time>
+    <Execution_Path>C:\Users\dnguyen71\Desktop\JobSchedules\Test_Message.exe</Execution_Path>
+    <Execution_Parameter>English Class</Execution_Parameter>
+    <DF_IsOnce>1</DF_IsOnce>
+    <Job_Check>1</Job_Check>
+    <DF_Once_Time>10:55</DF_Once_Time>
+    <DF_Every_Minutes>1</DF_Every_Minutes>
+    <DF_Start_Time>00:00</DF_Start_Time>
+    <DF_End_Time>23:59</DF_End_Time>
+    <Daily_Frequency>0</Daily_Frequency>
+    <Weekly_Frequency>1</Weekly_Frequency>
+    <Weekly_Days>0101000</Weekly_Days>
+    <Monthly_Day>0</Monthly_Day>
+    <Monthly_Frequency>0</Monthly_Frequency>
+  </Table1>
+</NewDataSet>
